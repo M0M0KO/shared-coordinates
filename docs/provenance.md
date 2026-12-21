@@ -1,5 +1,7 @@
 # Code provenance
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Results](../docs/results-map.md) · [Data](../docs/data.md)
+
 The 8B analysis code comes from `cognitive-manifold` at commit `32cb897`. The 70B NF4 extractor and behavioural readout code were developed later using a checked copy of the same analysis code. The shared algorithms in this repository were checked against that source before preparation for release.
 
 The release changes are limited to paths and one test prerequisite:

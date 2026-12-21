@@ -1,4 +1,6 @@
-# Data and model inputs
+# Data and model access
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Results](../docs/results-map.md)
 
 The repository includes selected group-level analysis tables, but no source datasets, model weights, hidden states or participant-level results. Obtain the external inputs from their publishers.
 
