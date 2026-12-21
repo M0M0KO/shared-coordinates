@@ -1,5 +1,7 @@
 # Analysis tables
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Results](../docs/results-map.md) · [Data](../docs/data.md)
+
 The files in `analysis_tables/` are group-level numerical outputs from the 8B analysis and the two 70B NF4 behavioural readouts. They contain task, fold, model, control and summary-statistic fields. We checked their schemas and categorical values before release; none of these files contains participant or trial identifiers. The original files were copied without changing their numerical contents.
 
 | Analysis | Files | Rows or scope |
@@ -16,4 +18,4 @@ The behavioural analysis uses the [Self-Regulation Ontology data](https://github
 
 These are analysis tables, not a final source-data export for each figure panel. The plotting code and panel-level selections for the current manuscript are still being prepared. Use [`docs/results-map.md`](../docs/results-map.md) to locate the analysis behind each figure. SHA-256 values for the copied files are recorded in [`manifest.json`](manifest.json).
 
-[Peng Wang: once the plotting scripts are added, identify the exact input columns, filters and summary values used in each panel. Add any missing aggregate source tables here and update `manifest.json`.]
+Exact panel filters, column selections and summary values are not included for every panel.

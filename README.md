@@ -1,16 +1,24 @@
-# Shared representations across cognitive tasks influence language model decisions
+# Shared Coordinates
+
+[![Python](https://img.shields.io/badge/8B%20Python-3.10-3776AB?style=flat)](#getting-started)
+[![License](https://img.shields.io/badge/license-CC%20BY%204.0-22863a?style=flat)](LICENSE)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates/forks)
 
 [中文](README.zh-CN.md) · [Methods and reproduction](docs/reproduction.md) · [Analysis tables](source_data/README.md) · [Figure mapping](docs/results-map.md)
 
-Code and selected group-level results accompanying the manuscript of the same title.
+This repository contains code and supporting materials for the following manuscript.
 
-## Research question
+**Shared representations across cognitive tasks influence language model decisions**
 
-Do cognitive language models organize task-predictive information in shared directions, and do those directions influence the model's own decisions?
+## Overview
+
+We tested whether language models share predictive directions across cognitive tasks and whether editing those directions changes choices. The three primary 8B readout contrasts did not survive Holm correction. We report the intervention analyses separately.
 
 We fit task-conditioned choice readers to frozen model states and compare shared, full, task-specific and random subspaces. Finite activation edits and Jacobian-based sensitivity test the downstream role of these directions. An extension repeats the behavioral readout analysis with NF4-quantized 70B models.
 
-## Results and analysis scope
+## Main findings
 
 | Analysis | Archived evidence |
 | --- | --- |
@@ -21,7 +29,9 @@ We fit task-conditioned choice readers to frozen model states and compare shared
 
 Readout performance, finite-edit effects and Jacobian sensitivity answer different questions. The 70B results cover behavioral readouts under NF4 quantization. Exact-BF16 70B analysis remains resource-incomplete; 70B native interventions and Jacobian analyses are outside this release.
 
-## Quick start
+## Getting started
+
+### Environment and commands
 
 The frozen 8B environment uses Python 3.10 on Linux. From the repository root:
 
@@ -34,15 +44,28 @@ python scripts/check_release.py
 python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf4_behavioral/test_setup_views.py tests/test_original_falsification.py tests/test_original_inference.py tests/test_original_shared_controls_cache.py tests/test_shared_speedups.py tests/test_redaction.py
 ```
 
+### Expected outputs
+
 The release check and listed tests inspect code and contracts without downloading data or loading a model. The broader suite requires the pinned Linux environment and, for some integration tests, the public SRO checkout. Full extraction requires NVIDIA GPU resources, separately acquired weights and verified inputs. See the [reproduction workflow](docs/reproduction.md) before running analysis stages.
 
-## Reproduction coverage
+## Figures and analyses
+
+[Analysis guide](docs/results-map.md) · The tables support numerical inspection. Rendering the final panels requires additional plotting code.
+
+| Figure or analysis | Figure, code or method | Source |
+| --- | --- | --- |
+| 2 | [04_fit_shared_manifold.py](scripts/original/04_fit_shared_manifold.py) | [8b_primary_statistics.json](source_data/analysis_tables/8b_primary_statistics.json) |
+| 3 | [10_run_interventions.py](scripts/original/10_run_interventions.py) | [8b_causal_statistics.json](source_data/analysis_tables/8b_causal_statistics.json) |
+| 4 | [09_fit_jlens.py](scripts/original/09_fit_jlens.py) | [8b_jlens_statistics.json](source_data/analysis_tables/8b_jlens_statistics.json) |
+| 5 | [stage_shared.py](extensions/nf4_behavioral/stage_shared.py) | [README.md](source_data/README.md) |
+
+## Reproduction scope
 
 | Component | Included here | Additional inputs |
 | --- | --- | --- |
 | 8B analysis | Frozen settings, state-extraction and readout code, controls, intervention and Jacobian analyses | Source datasets, model weights, generated participant splits and cached states |
 | 70B NF4 behavioral analysis | Extraction source, model identity records, isolated model-view adapter and readout workflow | Compatible quantization runtime, model files and verified layer-60 state arrays |
-| Numerical result inspection | Selected group-level Parquet tables, aggregate statistics and checksums | Participant-level records, extracted states and fitted weights are stored separately |
+| Numerical result inspection | Selected group-level Parquet tables, aggregate statistics and file inventories | Participant-level records, extracted states and fitted weights are stored separately |
 | Manuscript figures | Analysis-to-figure mapping and selected numerical inputs | Current plotting scripts, panel selections and export commands |
 
 Figure 1 is conceptual. Figures 2–4 use the 8B analysis; Figure 5 uses the 70B NF4 extension. The current manuscript plotting scripts and complete panel-level inputs have not yet been added. `scripts/original/12_make_results.py` renders an earlier figure set. The [figure map](docs/results-map.md) records the remaining inputs for each figure.
@@ -63,7 +86,7 @@ Figure 1 is conceptual. Figures 2–4 use the 8B analysis; Figure 5 uses the 70B
 
 Generated data, model, cache and output directories are Git-ignored. The [provenance record](docs/provenance.md) distinguishes this public release from the original production repository.
 
-## Data and model access
+## Data availability
 
 Behavioral inputs come from the [Self-Regulation Ontology](https://github.com/IanEisenberg/Self_Regulation_Ontology) Complete and Retest datasets at commit `4e6e837fb5aaca87ed5914fd9be251156f43eec9`. [Psych-101](https://huggingface.co/datasets/marcelbinz/Psych-101), revision `611565c66395e2787cd7e3305149bb75dc138024`, supplies task materials and context.
 
@@ -76,3 +99,7 @@ Cite the study using the manuscript title above. When citing this code, include 
 ## License
 
 Original material in this repository is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), unless otherwise noted. See [LICENSE](LICENSE). Third-party datasets, model weights and dependencies retain their own terms.
+
+## Contact
+
+For questions about the code or results, [open an issue](https://github.com/M0M0KO/shared-coordinates/issues). Include the version and the command you ran.

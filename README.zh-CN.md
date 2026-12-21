@@ -1,16 +1,24 @@
-# Shared representations across cognitive tasks influence language model decisions
+# Shared Coordinates｜共享预测坐标
+
+[![Python](https://img.shields.io/badge/8B%20Python-3.10-3776AB?style=flat)](#快速上手)
+[![License](https://img.shields.io/badge/license-CC%20BY%204.0-22863a?style=flat)](LICENSE)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/shared-coordinates?style=flat)](https://github.com/M0M0KO/shared-coordinates/forks)
 
 [English](README.md) · [方法与复现](docs/reproduction.md) · [分析源表](source_data/README.md) · [图表映射](docs/results-map.md)
 
-《跨认知任务的共享表征影响语言模型决策》的配套代码与部分群体级结果。
+本仓库提供以下文稿的配套代码和材料。
 
-## 研究问题
+**Shared representations across cognitive tasks influence language model decisions**
 
-认知语言模型是否通过共享方向组织不同任务中的预测信息？这些方向是否参与模型自身的决策？
+## 研究概述
+
+我们检验语言模型是否在不同认知任务间共享预测方向，以及干预这些方向能否改变选择。8B 模型的三项主要读出对比均未通过 Holm 校正，干预分析单独报告。
 
 我们在冻结模型状态上拟合任务条件化的选择读出器，比较共享子空间、完整空间、任务专属空间和随机子空间。随后通过有限幅度的激活编辑和雅可比敏感性分析，检验这些方向的下游作用。扩展分析在 NF4 量化的 70B 模型上重复行为读出比较。
 
-## 研究结果与分析范围
+## 主要发现
 
 | 分析 | 已归档证据 |
 | --- | --- |
@@ -23,6 +31,8 @@
 
 ## 快速上手
 
+### 环境与命令
+
 冻结的 8B 环境使用 Linux 和 Python 3.10。在仓库根目录运行：
 
 ```bash
@@ -34,7 +44,20 @@ python scripts/check_release.py
 python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf4_behavioral/test_setup_views.py tests/test_original_falsification.py tests/test_original_inference.py tests/test_original_shared_controls_cache.py tests/test_shared_speedups.py tests/test_redaction.py
 ```
 
+### 预期输出
+
 发布检查与上述测试核对代码和接口约定，不下载数据，也不加载模型。完整测试集需要固定的 Linux 环境，部分集成测试还依赖公开 SRO 副本。完整状态提取需要 NVIDIA GPU、另行获取的权重和已核对输入。执行分析前，请先阅读[复现流程](docs/reproduction.md)。
+
+## 图表与分析
+
+[分析指南](docs/results-map.md) · 现有汇总表可供核对数值，重绘最终面板仍需绘图代码。
+
+| 图号或分析 | 图件、代码或方法 | 来源 |
+| --- | --- | --- |
+| 2 | [04_fit_shared_manifold.py](scripts/original/04_fit_shared_manifold.py) | [8b_primary_statistics.json](source_data/analysis_tables/8b_primary_statistics.json) |
+| 3 | [10_run_interventions.py](scripts/original/10_run_interventions.py) | [8b_causal_statistics.json](source_data/analysis_tables/8b_causal_statistics.json) |
+| 4 | [09_fit_jlens.py](scripts/original/09_fit_jlens.py) | [8b_jlens_statistics.json](source_data/analysis_tables/8b_jlens_statistics.json) |
+| 5 | [stage_shared.py](extensions/nf4_behavioral/stage_shared.py) | [README.md](source_data/README.md) |
 
 ## 复现范围
 
@@ -63,7 +86,7 @@ python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf
 
 生成的数据、模型、缓存和输出目录由 Git 忽略。[来源记录](docs/provenance.md)说明了本公开版与原生产仓库的关系。
 
-## 数据与模型获取
+## 数据获取
 
 行为输入来自 [Self-Regulation Ontology](https://github.com/IanEisenberg/Self_Regulation_Ontology) 的 Complete 和 Retest 数据，固定提交为 `4e6e837fb5aaca87ed5914fd9be251156f43eec9`。[Psych-101](https://huggingface.co/datasets/marcelbinz/Psych-101) 提供任务材料与情境，固定版本为 `611565c66395e2787cd7e3305149bb75dc138024`。
 
@@ -76,3 +99,7 @@ python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf
 ## 许可
 
 除另有说明外，本仓库原创内容采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，详见 [LICENSE](LICENSE)。第三方数据、模型权重和依赖保留各自的使用条款。
+
+## 联系与反馈
+
+如有代码或复现问题，请在 [Issues](https://github.com/M0M0KO/shared-coordinates/issues) 中附上所用版本和运行命令。

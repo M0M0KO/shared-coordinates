@@ -1,4 +1,8 @@
-# Reproduction workflow
+# Reproduction guide
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Results](../docs/results-map.md) · [Data](../docs/data.md)
+
+The tables support numerical inspection. Rendering the final panels requires additional plotting code.
 
 The workflow acquires source data, extracts model states, fits readouts, and runs intervention and sensitivity analyses. Full extraction requires the source datasets, publisher-controlled model checkpoints, a Linux/CUDA environment, and substantial compute and storage. Keep generated files in the ignored `data/`, `models/`, `cache/`, `results/`, `reports/` and `manifests/private/` directories.
 
@@ -60,4 +64,8 @@ The scripts and `docs/results-map.md` specify their prerequisites and outputs. T
 
 Selected aggregate analysis tables are available in [`source_data/`](../source_data/README.md). The plotting code for the current manuscript has not yet been added, so these tables do not reproduce the final figures by themselves. `scripts/original/12_make_results.py` renders an earlier figure set.
 
-[Peng Wang: add the plotting dependencies, one command per manuscript figure, and the expected output filenames. Record the script-to-table mapping in `results-map.md`.]
+See the [figure map](results-map.md) for the available inputs and missing rendering steps.
+
+## File checks
+
+The public checks use the inventory to locate required files. Archived digests describe the original snapshot. They are not compared with the working copy.

@@ -1,5 +1,7 @@
 # Original SRO task-audit inventory
 
+[English](../../README.md) · [中文](../../README.zh-CN.md) · [Reproduction](../../docs/reproduction.md) · [Results](../../docs/results-map.md) · [Data](../../docs/data.md)
+
 Status: **header inventory only; no Q_k decisions and no model output**
 
 - Candidate tasks found in both releases: 16

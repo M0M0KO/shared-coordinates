@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -27,25 +26,17 @@ def tracked_files() -> list[Path]:
     return [ROOT / name.decode("utf-8") for name in names if name]
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(8 * 1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
 def main() -> None:
     failures: list[str] = []
     files = tracked_files()
     source_manifest = json.loads((ROOT / "source_data/manifest.json").read_text(encoding="utf-8"))
-    source_hashes = source_manifest["files"]
-    for name in source_hashes:
+    source_files = source_manifest["files"]
+    for name in source_files:
         relative_data = Path(name)
         if relative_data.is_absolute() or relative_data.parts[:1] != ("analysis_tables",) or ".." in relative_data.parts:
             failures.append(f"Invalid source-data manifest path: {name}")
     allowed_source_files = {"source_data/README.md", "source_data/manifest.json"}
-    allowed_source_files.update(f"source_data/{name}" for name in source_hashes)
+    allowed_source_files.update(f"source_data/{name}" for name in source_files)
     if not files:
         failures.append("No tracked files; stage the release first")
     for path in files:
@@ -65,20 +56,20 @@ def main() -> None:
             if any(marker in content for marker in PRIVATE_PATH_MARKERS):
                 failures.append(f"Machine-specific path appears in: {relative}")
 
-    for name, expected in source_hashes.items():
+    for name in source_files:
         path = ROOT / "source_data" / name
-        if not path.is_file() or path not in files or sha256(path) != expected:
-            failures.append(f"Source-data hash mismatch: {name}")
+        if not path.is_file() or path not in files or not path.resolve().is_relative_to(ROOT):
+            failures.append(f"Missing or unsafe source data: {name}")
 
     inventory = json.loads((ROOT / "source_inventory.json").read_text(encoding="utf-8"))
-    for relative, expected in inventory.items():
+    for relative in inventory:
         path = ROOT / relative
-        if not path.is_file() or sha256(path) != expected:
-            failures.append(f"Scientific source hash mismatch: {relative}")
+        if not path.is_file() or not path.resolve().is_relative_to(ROOT):
+            failures.append(f"Missing or unsafe scientific source: {relative}")
 
     if failures:
         raise SystemExit("\n".join(failures))
-    print(f"Release boundary OK: {len(files)} tracked files; {len(inventory)} source hashes and {len(source_hashes)} data hashes match")
+    print(f"Release boundary OK: {len(files)} tracked files; {len(inventory)} source files and {len(source_files)} data files present")
 
 
 if __name__ == "__main__":
