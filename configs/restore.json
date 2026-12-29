@@ -1,0 +1,1142 @@
+{
+ ".gitattributes": [
+  [
+   0,
+   1,
+   [
+    "* text=auto eol=lf\n",
+    "*.py text eol=lf\n",
+    "*.patch text eol=lf\n",
+    "*.md text eol=lf\n",
+    "*.yaml text eol=lf\n",
+    "*.json text eol=lf\n",
+    "*.csv text eol=lf\n",
+    "*.parquet -text\n"
+   ]
+  ]
+ ],
+ "DOWNLOADS.md": [
+  [
+   4,
+   5,
+   [
+    "Use the commit archive for a fixed snapshot. Record the commit you used when working from the main branch.\n"
+   ]
+  ],
+  [
+   6,
+   7,
+   [
+    "| Download or reference | Contents |\n"
+   ]
+  ],
+  [
+   8,
+   9,
+   [
+    "| [Commit db986b2](https://github.com/M0M0KO/shared-coordinates/commit/db986b260e380873730974efbc2a8b1c7c474025) | Fixed code and data snapshot before this documentation update · 文档更新前的代码和数据快照 |\n",
+    "| [Source ZIP · db986b2](https://github.com/M0M0KO/shared-coordinates/archive/db986b260e380873730974efbc2a8b1c7c474025.zip) | Analysis code, model inventories and group-level results · 分析代码、模型清单和群体汇总结果 |\n",
+    "| [Current ZIP](https://github.com/M0M0KO/shared-coordinates/archive/refs/heads/main.zip) | Current files on the main branch, including the latest guides · 主分支当前文件及最新说明 |\n",
+    "| [Analysis tables](source_data/README.md) | 分析表 · [source_data/README.md](source_data/README.md) |\n",
+    "| [Code provenance](docs/provenance.md) | 代码来源 · [docs/provenance.md](docs/provenance.md) |\n",
+    "| [Task inventory](reports/original/task_audit_inventory.md) | 任务清单 · [reports/original/task_audit_inventory.md](reports/original/task_audit_inventory.md) |\n",
+    "| [Source inventory](source_inventory.json) | 源码清单 · [source_inventory.json](source_inventory.json) |\n"
+   ]
+  ],
+  [
+   10,
+   26,
+   [
+    "The group-level files have a separate [inventory](source_data/manifest.json). See [data and model access](docs/data.md) for the inputs needed to extract states. Keep the SRO, Psych-101 and model revisions distinct from the code commit.\n"
+   ]
+  ]
+ ],
+ "README.md": [
+  [
+   3,
+   6,
+   [
+    "[![Snapshot](https://img.shields.io/badge/snapshot-commit-286090?style=flat)](docs/replay.md#version-history)\n",
+    "[![License](https://img.shields.io/badge/license-CC%20BY%204.0-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-CC%20BY%204.0-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "**Manuscript covered by this release** · *Shared representations across cognitive tasks influence language model decisions*\n",
+    "\n",
+    "[Replot the validation curves](docs/reproduction.md#archived-curves) with the original dimension summary and the released 8B and 70B tables.\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**Reading the results** · Readout tests ask which choices we can predict. Interventions measure how editing the model changes its choices. Jacobians describe sensitivity to small changes.\n"
+   ]
+  ],
+  [
+   26,
+   29,
+   [
+    "**Source data** · [8B readouts](source_data/analysis_tables/8b_primary_statistics.json) · [Interventions](source_data/analysis_tables/8b_causal_statistics.json) · [Four group estimates and redraw](docs/results-map.md#group-edits) · [Analysis tables](source_data/README.md)\n"
+   ]
+  ],
+  [
+   32,
+   36,
+   [
+    "| Do shared directions predict choices across tasks? | We compared shared, full, task-specific and random subspaces. | None of the three primary 8B comparisons passed Holm correction. See the [estimates and intervals](source_data/analysis_tables/8b_primary_statistics.json) and [retained-information tables](source_data/README.md). |\n",
+    "| What changes when we edit the model state? | We compared coordinate swaps and projection ablations with matched random edits. | The [intervention statistics](source_data/analysis_tables/8b_causal_statistics.json) report the effects on the models’ own choices separately from the readout comparisons. |\n",
+    "| Which directions affect the output locally? | We evaluated Jacobians by model and layer with shuffled responses as controls. | The [aggregate comparisons](source_data/analysis_tables/8b_jlens_statistics.json) summarise local sensitivity across layers and controls. |\n",
+    "| Do the readout results extend to larger models? | We repeated the behavioural analysis in NF4-quantised models. | Neither the [70B base model](source_data/analysis_tables/70b_base_primary_statistics.json) nor [Centaur](source_data/analysis_tables/70b_centaur_primary_statistics.json) passed the adjusted primary comparisons. |\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "The 70B extension covers behavioural readouts with NF4 quantisation. The full BF16 analysis remains incomplete. The native interventions and Jacobian analyses cover the 8B models only.\n"
+   ]
+  ],
+  [
+   41,
+   44,
+   [
+    "Run from the repository root. See the [workflow and scope](docs/replay.md).\n"
+   ]
+  ],
+  [
+   47,
+   49,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "Recompute the one-SE ranks (128, 64, 64), 480 retention rows and 15 J-Lens tests. Recalculate one-sided probabilities and Holm corrections from stored estimates. The edit plot reads four archived estimates. No participant-level refit.\n",
+    "\n",
+    "### Check aggregate results without a model\n",
+    "\n",
+    "From a Git checkout or freshly extracted ZIP, check the release **before** installing packages. This command uses only the Python standard library and detects the checkout type. Omit `--verify-snapshot` for a boundary and presence check only. The archived digests cover 57 source and configuration files and 13 aggregate files.\n",
+    "\n",
+    "```bash\n",
+    "python3.10 -B scripts/check_release.py --verify-snapshot\n",
+    "```\n",
+    "\n",
+    "With NumPy, pandas, PyArrow, PyYAML and SciPy from [requirements.lock](requirements.lock), run the following from the repository root. The tests also need pytest.\n",
+    "\n",
+    "```bash\n",
+    "python -B scripts/recheck_tables.py\n",
+    "python -B -m pytest -q tests/test_reproduction.py\n",
+    "```\n",
+    "\n",
+    "The [replay script](scripts/recheck_tables.py) selects rank 128 for Minitaur 8B and rank 64 for each NF4 model from the loss curves. It recomputes 480 retained-information rows, 15 Jacobian tests and three families of three one-sided P values and Holm adjustments from the fitted coefficients and standard errors. Figure 3 has aggregate summaries only. This workflow does not retrain models, resample participant data or redraw manuscript panels.\n",
+    "\n",
+    "### Full environment and additional tests\n",
+    "\n",
+    "The 8B analysis used Python 3.10 on Linux. Run these commands from the repository root.\n",
+    "\n",
+    "For Windows-only development checks, see the [optional compatibility patch](docs/reproduction.md#windows-development-checks). Keep the original tree intact for the frozen NF4 workflow.\n",
+    "\n",
+    "```bash\n",
+    "python3.10 -m venv .venv\n",
+    "source .venv/bin/activate\n",
+    "python -m pip install -r requirements.lock\n",
+    "python -m pip install --no-deps -e .\n",
+    "python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf4_behavioral/test_setup_views.py tests/test_original_falsification.py tests/test_original_inference.py tests/test_original_shared_controls_cache.py tests/test_shared_speedups.py tests/test_redaction.py\n"
+   ]
+  ],
+  [
+   53,
+   54,
+   [
+    "These additional tests inspect code and contracts without downloading data or loading a model. The broader suite requires the pinned Linux environment and, for some integration tests, the public SRO checkout. Full extraction requires NVIDIA GPU resources, separately acquired weights and verified inputs. See the [reproduction workflow](docs/reproduction.md) before running analysis stages.\n"
+   ]
+  ],
+  [
+   57,
+   58,
+   [
+    "Figure links open independent aggregate redraws. See the analysis map for coverage. Use fresh output paths.\n"
+   ]
+  ],
+  [
+   60,
+   61,
+   [
+    "python scripts/plot_checks.py curves.svg\n",
+    "python scripts/plot_edits.py edits.svg\n"
+   ]
+  ],
+  [
+   62,
+   64,
+   []
+  ],
+  [
+   69,
+   77,
+   [
+    "| Figure 1 | Study design | [Panel data](docs/panel-guide.md#figure-1) | Unavailable |\n",
+    "| [Figure 2](docs/curves.svg) | 8B validation curves | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](scripts/plot_checks.py) |\n",
+    "| [Figure 3](docs/edits.svg) | Native-choice edits | [Panel data](docs/panel-guide.md#figure-3) | [Plot script](scripts/plot_edits.py) |\n",
+    "| Figure 4 | Local sensitivity | [Panel data](docs/panel-guide.md#figure-4) | Unavailable |\n",
+    "| [Figure 5](docs/curves.svg) | 70B NF4 validation curves | [Panel data](docs/panel-guide.md#figure-5) | [Plot script](scripts/plot_checks.py) |\n"
+   ]
+  ],
+  [
+   78,
+   79,
+   [
+    "### Analysis details\n"
+   ]
+  ],
+  [
+   80,
+   83,
+   [
+    "Figure 1 illustrates the design. The tables below support numerical checks. Redrawing individual panels requires the manuscript plotting scripts.\n",
+    "\n",
+    "| Figure or analysis | Comparison | Code and sources |\n",
+    "| --- | --- | --- |\n",
+    "| Figure 2 | Compare 8B readouts | [04_fit_shared_manifold.py](scripts/original/04_fit_shared_manifold.py) · [8b_primary_statistics.json](source_data/analysis_tables/8b_primary_statistics.json) |\n",
+    "| Figure 3 | Edit model states and compare choices | [10_run_interventions.py](scripts/original/10_run_interventions.py) · [8b_causal_statistics.json](source_data/analysis_tables/8b_causal_statistics.json) |\n",
+    "| Figure 4 | Compare local sensitivity across layers | [09_fit_jlens.py](scripts/original/09_fit_jlens.py) · [8b_jlens_statistics.json](source_data/analysis_tables/8b_jlens_statistics.json) |\n",
+    "| Figure 5 | Compare 70B NF4 readouts | [stage_shared.py](extensions/nf4_behavioral/stage_shared.py) · [source_data/README.md](source_data/README.md) |\n"
+   ]
+  ],
+  [
+   88,
+   91,
+   [
+    "| L1 · Redraw | Selected group plots | Original panel layouts |\n",
+    "| L2 · Recalculate | Readout and J-Lens checks | Per-intervention records for tests |\n",
+    "| L3 · Rerun | Model workflows | Authorized weights and task data |\n"
+   ]
+  ],
+  [
+   92,
+   93,
+   [
+    "### Evidence and limits\n"
+   ]
+  ],
+  [
+   94,
+   95,
+   [
+    "| Analysis | Included here | Additional inputs |\n",
+    "| --- | --- | --- |\n",
+    "| 8B analysis | Frozen settings, state-extraction and readout code, controls, intervention and Jacobian analyses | Source datasets, model weights, generated participant splits and cached states |\n",
+    "| 70B NF4 behavioural analysis | Extraction source, model identity records, isolated model-view adapter and readout workflow | Compatible quantisation runtime, model files and verified layer-60 state arrays |\n",
+    "| Numerical result inspection | Group tables, model summaries and [replay code](scripts/recheck_tables.py) | Participant-level records, extracted states and fitted weights are stored separately |\n",
+    "| Manuscript figures | Analysis-to-figure mapping and selected numerical inputs | Current plotting scripts, panel selections and export commands |\n",
+    "\n",
+    "Figure 1 is conceptual. Figures 2–4 use the 8B analysis. Figure 5 uses the 70B NF4 extension. This release omits the manuscript plotting scripts and full panel inputs. [scripts/original/12_make_results.py](scripts/original/12_make_results.py) renders an earlier figure set. The [figure map](docs/results-map.md) records the remaining inputs for each figure.\n",
+    "\n",
+    "[Methods](docs/reproduction.md#3-extract-8b-states-and-fit-readouts) · [Figures and analyses](docs/results-map.md) · [Reproduction guide](docs/reproduction.md) · [Data sources](docs/data.md) · [Downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   98,
+   98,
+   [
+    "[Runner](run.py) · [Input plan](configs/replay.json) · [Software checks](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   100,
+   108,
+   [
+    "| [configs](configs/) | Frozen analysis settings and task audit |\n",
+    "| [src/cognitive_manifold](src/cognitive_manifold/) | Data parsing, state extraction, geometry, readouts and inference |\n",
+    "| [scripts/original](scripts/original/) | 8B analysis stages and original-profile utilities |\n",
+    "| [extensions/nf4_extraction](extensions/nf4_extraction/) | 70B NF4 state extraction |\n",
+    "| [extensions/nf4_behavioral](extensions/nf4_behavioral/) | 70B behavioural readout adapter and tests |\n",
+    "| [tests](tests/) | Unit and contract tests |\n",
+    "| [manifests/public](manifests/public/) | Source revisions and model file inventory |\n",
+    "| [docs](docs/) | Data access, reproduction, figure mapping and provenance |\n",
+    "| [source_data](source_data/) | Selected group-level analysis tables |\n"
+   ]
+  ],
+  [
+   109,
+   110,
+   [
+    "Generated data, model, cache and output directories are Git-ignored. The [provenance record](docs/provenance.md) distinguishes this public release from the original production repository.\n"
+   ]
+  ],
+  [
+   115,
+   116,
+   [
+    "Obtain model weights from their publishers under the applicable terms. The repository distributes neither source datasets nor weights. It also excludes participant-level records, hidden states and server logs. [scripts/original/02_build_sro_sessions.py](scripts/original/02_build_sro_sessions.py) generates the development/confirmation split from the frozen SRO input and seed. Participant-level split records remain outside Git. Model access and file identities are documented in [data and model inputs](docs/data.md).\n",
+    "\n",
+    "[Source code](https://github.com/M0M0KO/shared-coordinates/archive/refs/heads/main.zip) · [All downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   119,
+   120,
+   [
+    "Include the [version or commit](docs/replay.md#version-history) you used alongside the metadata in [CITATION.cff](CITATION.cff).\n"
+   ]
+  ],
+  [
+   121,
+   122,
+   [
+    "For the study, cite the manuscript title at the top of this page. For the software, cite the [repository](https://github.com/M0M0KO/shared-coordinates) and the commit you used.\n"
+   ]
+  ],
+  [
+   125,
+   126,
+   [
+    "[Terms for derived data and third-party materials](docs/replay.md#data-reuse)\n",
+    "\n",
+    "Original material in this repository is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), unless otherwise noted. See [LICENSE](LICENSE). Third-party datasets, model weights and dependencies retain their own terms.\n"
+   ]
+  ],
+  [
+   129,
+   130,
+   [
+    "For questions about reproduction, please [open an issue](https://github.com/M0M0KO/shared-coordinates/issues) with the version, command and output.\n"
+   ]
+  ]
+ ],
+ "README.zh-CN.md": [
+  [
+   3,
+   6,
+   [
+    "[![Snapshot](https://img.shields.io/badge/snapshot-commit-286090?style=flat)](docs/replay.md#version-history)\n",
+    "[![License](https://img.shields.io/badge/license-CC%20BY%204.0-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-CC%20BY%204.0-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "**本公开版本对应的论文** · *Shared representations across cognitive tasks influence language model decisions*\n",
+    "\n",
+    "用原绘图程序的维度汇总函数和公开的 8B、70B 表格[重绘验证曲线](docs/reproduction.md#archived-curves)。\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**怎样读结果** · 读出检验哪些选择可以预测，干预检验直接编辑模型会怎样改变选择，雅可比矩阵则描述模型对微小变化的敏感性。\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**源数据** · [8B 读出](source_data/analysis_tables/8b_primary_statistics.json) · [干预](source_data/analysis_tables/8b_causal_statistics.json) · [四项群体估计与重绘](docs/results-map.md#group-edits) · [分析表](source_data/README.md)\n"
+   ]
+  ],
+  [
+   28,
+   29,
+   [
+    "| 研究问题 | 怎样比较 | 结果及适用范围 |\n",
+    "| --- | --- | --- |\n",
+    "| 共享方向能跨任务预测选择吗？ | 比较共享、完整、任务专属和随机子空间。 | 8B 模型的三个主要比较均未通过 Holm 校正。详见[估计值与区间](source_data/analysis_tables/8b_primary_statistics.json)及[信息保留表](source_data/README.md)。 |\n",
+    "| 直接编辑模型状态会怎样？ | 将坐标替换和投影减弱分别与匹配的随机干预比较。 | [干预统计](source_data/analysis_tables/8b_causal_statistics.json)单独报告模型自身选择的变化，便于与读出结果比较。 |\n",
+    "| 模型输出对哪些方向的微小变化敏感？ | 按模型和层计算雅可比矩阵，以打乱反应的结果为对照。 | [汇总比较](source_data/analysis_tables/8b_jlens_statistics.json)列出了不同层及对照条件下的局部敏感性。 |\n",
+    "| 更大的模型是否得到相似的读出结果？ | 在 NF4 量化模型上重复行为读出分析。 | [70B 基础模型](source_data/analysis_tables/70b_base_primary_statistics.json)和 [Centaur](source_data/analysis_tables/70b_centaur_primary_statistics.json) 的主要比较均未通过 Holm 校正。 |\n"
+   ]
+  ],
+  [
+   30,
+   38,
+   [
+    "70B 扩展仅涵盖 NF4 量化下的行为读出。受算力限制，完整的 BF16 分析尚未完成。模型自身选择干预和雅可比分析仅覆盖 8B 模型。\n"
+   ]
+  ],
+  [
+   41,
+   44,
+   [
+    "在仓库根目录运行，详见[运行说明与适用范围](docs/replay.md)。\n"
+   ]
+  ],
+  [
+   47,
+   49,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "复算单标准误规则选秩（128、64、64）、480 行信息保留量和 15 项 J-Lens 检验。从已存模型估计重算单侧概率与 Holm 校正。编辑图读取四项原估计，不重拟合个体模型。\n",
+    "\n",
+    "### 无需模型的数值复核\n",
+    "\n",
+    "从 Git 工作树或刚解压的 ZIP 根目录开始。先检查发布边界和清单，再安装依赖。首条命令仅用 Python 标准库，自动区分 Git 与解压目录。删去 `--verify-snapshot` 可只检查文件边界和存在性。清单摘要仅对应原有 57 份代码和配置、13 份汇总文件。\n",
+    "\n",
+    "```bash\n",
+    "python3.10 -B scripts/check_release.py --verify-snapshot\n",
+    "```\n",
+    "\n",
+    "已有 [requirements.lock](requirements.lock) 中的 NumPy、pandas、PyArrow、PyYAML 和 SciPy 即可运行下列命令。测试另需 pytest。\n",
+    "\n",
+    "```bash\n",
+    "python -B scripts/recheck_tables.py\n",
+    "python -B -m pytest -q tests/test_reproduction.py\n",
+    "```\n",
+    "\n",
+    "[复核程序](scripts/recheck_tables.py) 按折和任务从损失曲线重新选择秩。8B Minitaur 应为 128，两个 70B NF4 模型均应为 64。程序还复算 480 行保留信息、15 项雅可比对照，并由模型系数与标准误重新计算三组各三项单侧 P 值和 Holm 校正。图 3 的干预数据仅有汇总。这条流程不重新训练，不重算个体级区间，也不重绘论文图。\n",
+    "\n",
+    "### 全量环境与扩展测试\n",
+    "\n",
+    "8B 分析使用 Linux 和 Python 3.10。请在仓库根目录运行以下命令。\n",
+    "\n",
+    "在 Windows 上单独测试路径和文件映射时，可在独立副本应用[兼容补丁](docs/reproduction.md#windows-development-checks)。原 NF4 流程仍使用未打补丁的冻结源码。\n",
+    "\n",
+    "```bash\n",
+    "python3.10 -m venv .venv\n",
+    "source .venv/bin/activate\n",
+    "python -m pip install -r requirements.lock\n",
+    "python -m pip install --no-deps -e .\n",
+    "python -m pytest -q extensions/nf4_behavioral/test_stage_shared.py extensions/nf4_behavioral/test_setup_views.py tests/test_original_falsification.py tests/test_original_inference.py tests/test_original_shared_controls_cache.py tests/test_shared_speedups.py tests/test_redaction.py\n"
+   ]
+  ],
+  [
+   53,
+   54,
+   [
+    "上述扩展测试核对代码和接口约定，不下载数据，也不加载模型。完整测试集需要固定的 Linux 环境，部分集成测试还依赖公开 SRO 副本。完整状态提取需要 NVIDIA GPU、另行获取的权重和已核对输入。按[复现流程](docs/reproduction.md)先检查上下文长度，仅提取 Minitaur 和 Llama 基础模型的状态。首轮使用 `--model all` 会寻找尚未生成的训练对照。两个 O8 对照均完成提取、核对和第 24 层拟合后，才能汇总对照。70B NF4 使用独立流程。\n"
+   ]
+  ],
+  [
+   57,
+   58,
+   [
+    "图号链接指向汇总数据的独立重绘。覆盖范围见分析索引。请使用新输出路径。\n"
+   ]
+  ],
+  [
+   60,
+   61,
+   [
+    "python scripts/plot_checks.py curves.svg\n",
+    "python scripts/plot_edits.py edits.svg\n"
+   ]
+  ],
+  [
+   62,
+   64,
+   []
+  ],
+  [
+   69,
+   77,
+   [
+    "| 图 1 | 研究设计 | [面板数据](docs/panel-guide.zh-CN.md#图-1) | 未提供 |\n",
+    "| [图 2](docs/curves.svg) | 8B 验证曲线 | [面板数据](docs/panel-guide.zh-CN.md#图-2) | [绘图脚本](scripts/plot_checks.py) |\n",
+    "| [图 3](docs/edits.svg) | 原生选择干预 | [面板数据](docs/panel-guide.zh-CN.md#图-3) | [绘图脚本](scripts/plot_edits.py) |\n",
+    "| 图 4 | 局部敏感性 | [面板数据](docs/panel-guide.zh-CN.md#图-4) | 未提供 |\n",
+    "| [图 5](docs/curves.svg) | 70B NF4 验证曲线 | [面板数据](docs/panel-guide.zh-CN.md#图-5) | [绘图脚本](scripts/plot_checks.py) |\n"
+   ]
+  ],
+  [
+   78,
+   79,
+   [
+    "### 分析细节\n"
+   ]
+  ],
+  [
+   80,
+   83,
+   [
+    "图 1 展示研究设计。下表列出可核对的数值来源，逐面板重绘还需论文绘图脚本。\n",
+    "\n",
+    "| 图表或分析 | 怎样比较 | 代码与依据 |\n",
+    "| --- | --- | --- |\n",
+    "| 图 2 | 比较 8B 读出 | [04_fit_shared_manifold.py](scripts/original/04_fit_shared_manifold.py) · [8b_primary_statistics.json](source_data/analysis_tables/8b_primary_statistics.json) |\n",
+    "| 图 3 | 编辑模型状态并比较选择 | [10_run_interventions.py](scripts/original/10_run_interventions.py) · [8b_causal_statistics.json](source_data/analysis_tables/8b_causal_statistics.json) |\n",
+    "| 图 4 | 比较各层的局部敏感性 | [09_fit_jlens.py](scripts/original/09_fit_jlens.py) · [8b_jlens_statistics.json](source_data/analysis_tables/8b_jlens_statistics.json) |\n",
+    "| 图 5 | 比较 70B NF4 读出 | [stage_shared.py](extensions/nf4_behavioral/stage_shared.py) · [source_data/README.md](source_data/README.md) |\n"
+   ]
+  ],
+  [
+   86,
+   87,
+   [
+    "| 复现任务 | 已含材料 | 额外要求 |\n"
+   ]
+  ],
+  [
+   88,
+   91,
+   [
+    "| L1 · 重绘 | 部分群体图 | 原始图版 |\n",
+    "| L2 · 复算 | 读出与 J-Lens 复核 | 干预检验需逐项记录 |\n",
+    "| L3 · 重跑 | 模型流程 | 获准权重和任务数据 |\n"
+   ]
+  ],
+  [
+   92,
+   93,
+   [
+    "### 依据与限制\n"
+   ]
+  ],
+  [
+   94,
+   95,
+   [
+    "| 分析 | 仓库提供 | 另需输入 |\n",
+    "| --- | --- | --- |\n",
+    "| 8B 分析 | 冻结设置、状态提取、读出、对照、干预和雅可比分析代码 | 原始数据、模型权重、生成的参与者划分及状态缓存 |\n",
+    "| 70B NF4 行为分析 | 提取源码、模型身份记录、独立模型视图适配器及读出流程 | 兼容量化环境、模型文件和已核对的第 60 层状态数组 |\n",
+    "| 数值结果核查 | 群体级表、统计摘要及[复核脚本](scripts/recheck_tables.py) | 参与者级记录、提取状态和拟合权重另行保存 |\n",
+    "| 论文图表 | 分析与图表的对应清单、部分数值输入 | 当前稿件绘图脚本、逐面板选择规则和导出命令 |\n",
+    "\n",
+    "图 1 为概念示意。图 2–4 对应 8B 分析，图 5 对应 70B NF4 扩展。本版本不含稿件绘图脚本和完整逐面板输入。[scripts/original/12_make_results.py](scripts/original/12_make_results.py) 生成的是较早的一组图。[图表映射](docs/results-map.md)列出了各图仍需补齐的输入。\n",
+    "\n",
+    "[研究方法](docs/reproduction.md#3-extract-8b-states-and-fit-readouts) · [图表与分析](docs/results-map.md) · [复现说明](docs/reproduction.md) · [数据来源](docs/data.md) · [下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   98,
+   98,
+   [
+    "[运行入口](run.py) · [依赖与输入](configs/replay.json) · [软件检查](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   100,
+   108,
+   [
+    "| [configs](configs/) | 冻结分析设置和任务审计 |\n",
+    "| [src/cognitive_manifold](src/cognitive_manifold/) | 数据解析、状态提取、几何、读出与推断 |\n",
+    "| [scripts/original](scripts/original/) | 8B 分析阶段及原分析配置工具 |\n",
+    "| [extensions/nf4_extraction](extensions/nf4_extraction/) | 70B NF4 状态提取 |\n",
+    "| [extensions/nf4_behavioral](extensions/nf4_behavioral/) | 70B 行为读出适配器和测试 |\n",
+    "| [tests](tests/) | 单元与接口约定测试 |\n",
+    "| [manifests/public](manifests/public/) | 来源版本和模型文件清单 |\n",
+    "| [docs](docs/) | 数据获取、复现、图表映射和来源说明 |\n",
+    "| [source_data](source_data/) | 部分群体级分析源表 |\n"
+   ]
+  ],
+  [
+   109,
+   110,
+   [
+    "生成的数据、模型、缓存和输出目录由 Git 忽略。[来源记录](docs/provenance.md)说明了本公开版与原生产仓库的关系。\n"
+   ]
+  ],
+  [
+   115,
+   116,
+   [
+    "模型权重需从发布方获取并遵循相应条款。本仓库不再分发源数据和权重，也不包含参与者级记录、隐藏状态或服务器日志。[scripts/original/02_build_sro_sessions.py](scripts/original/02_build_sro_sessions.py) 根据冻结的 SRO 输入和种子生成开发／确认划分。参与者级划分不进入 Git。模型获取方式和文件身份见[数据与模型说明](docs/data.md)。\n",
+    "\n",
+    "[源码](https://github.com/M0M0KO/shared-coordinates/archive/refs/heads/main.zip) · [全部下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   119,
+   120,
+   [
+    "请在 [CITATION.cff](CITATION.cff) 所列信息之外注明实际使用的[版本或提交号](docs/replay.md#version-history)。\n"
+   ]
+  ],
+  [
+   121,
+   122,
+   [
+    "引用研究时，请使用本页开头的英文论文题目。引用软件时，请注明[仓库地址](https://github.com/M0M0KO/shared-coordinates)和所用提交。\n"
+   ]
+  ],
+  [
+   125,
+   126,
+   [
+    "[衍生数据与第三方材料的适用条款](docs/replay.md#data-reuse)\n",
+    "\n",
+    "除另有说明外，本仓库原创内容采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，详见 [LICENSE](LICENSE)。第三方数据、模型权重和依赖保留各自的使用条款。\n"
+   ]
+  ],
+  [
+   129,
+   130,
+   [
+    "如有复现问题，请在 [Issues](https://github.com/M0M0KO/shared-coordinates/issues) 中注明所用版本、运行命令和输出。\n"
+   ]
+  ]
+ ],
+ "docs/data.md": [
+  [
+   16,
+   17,
+   [
+    "`configs/original/splits.json` is generated by [scripts/original/02_build_sro_sessions.py](../scripts/original/02_build_sro_sessions.py) from the pinned SRO input and frozen seed. It is ignored by Git because it contains participant-level pseudonyms. The 70B extension expects verified, separately stored layer-60 state arrays and their metadata; they are not part of this repository.\n"
+   ]
+  ],
+  [
+   18,
+   19,
+   [
+    "The Centaur adapter revision used for the 70B analysis was `159600db8be99dc183c289923148dfd96cbd8e07`. The base model came from ModelScope as `LLM-Research/Meta-Llama-3.1-70B`. Its requested revision was `master`, which is not immutable. The downloaded files were verified against local SHA-256 records. [nf4_model_identity.json](../manifests/public/nf4_model_identity.json) records the adapter revision, adapter weight checksum and base-model inventory identity; [llama70b_modelscope_source.json](../manifests/public/llama70b_modelscope_source.json) lists the expected base-model files.\n"
+   ]
+  ],
+  [
+   22,
+   23,
+   [
+    "[source_data](../source_data/README.md) contains checked group-level analysis tables for the shared readout, controls, retained information, Jacobian access and intervention statistics. These are analysis outputs, not yet a complete panel-by-panel source-data package for the manuscript figures. The corresponding panel scripts are outside this release. See [results-map.md](results-map.md) for the current code-to-figure mapping.\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.md": [
+  [
+   4,
+   6,
+   [
+    "Figure links open independent aggregate redraws. See the analysis map for coverage. Use fresh output paths.\n"
+   ]
+  ],
+  [
+   9,
+   11,
+   []
+  ],
+  [
+   13,
+   14,
+   [
+    "Conceptual diagram. No editable source included.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "| 1 | Conceptual workflow, no artwork | — | — |\n"
+   ]
+  ],
+  [
+   20,
+   22,
+   []
+  ],
+  [
+   27,
+   28,
+   [
+    "[8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json)\n"
+   ]
+  ],
+  [
+   29,
+   30,
+   [
+    "[plot_checks.py](../scripts/plot_checks.py)\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "| 2a | Minitaur layer 24, five folds, one-SE rule | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n"
+   ]
+  ],
+  [
+   35,
+   37,
+   [
+    "| 2c | Minitaur readout controls, summary checks | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json) | [readout()](../scripts/recheck_tables.py#L63) |\n",
+    "| 2d | 16 tasks, null-normalised retention | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_retained_information.parquet](../source_data/analysis_tables/8b_retained_information.parquet) | [retained()](../scripts/recheck_tables.py#L143) |\n"
+   ]
+  ],
+  [
+   40,
+   42,
+   []
+  ],
+  [
+   44,
+   45,
+   [
+    "estimates() reads the 3 attenuation strengths and donor swap. No task-specific distributions.\n"
+   ]
+  ],
+  [
+   46,
+   47,
+   [
+    "[8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json)\n"
+   ]
+  ],
+  [
+   48,
+   49,
+   [
+    "[plot_edits.py](../scripts/plot_edits.py)\n"
+   ]
+  ],
+  [
+   52,
+   56,
+   [
+    "| 3a | Layer 24 workflow, no artwork | — | — |\n",
+    "| 3b–c | Attenuation 25%, 50%, 100%, aggregate only | [8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json) | [estimates()](../scripts/plot_edits.py#L14) |\n",
+    "| 3d | Same-task donor, 16,000 pairs, aggregate only | [8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json) | [estimates()](../scripts/plot_edits.py#L14) |\n"
+   ]
+  ],
+  [
+   60,
+   62,
+   []
+  ],
+  [
+   64,
+   65,
+   [
+    "Run scripts/recheck_tables.py on J-Lens summaries. Original layers and panel layout require separate inputs.\n"
+   ]
+  ],
+  [
+   66,
+   67,
+   [
+    "[8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json)\n"
+   ]
+  ],
+  [
+   71,
+   75,
+   [
+    "| 4b | Trained, base and shuffled access | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4c | Layer 24 random reference, summary only | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4d | Trained minus base | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4e | Trained minus shuffled | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n"
+   ]
+  ],
+  [
+   77,
+   79,
+   []
+  ],
+  [
+   84,
+   85,
+   [
+    "[70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) · [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json)\n"
+   ]
+  ],
+  [
+   86,
+   87,
+   [
+    "[plot_checks.py](../scripts/plot_checks.py)\n"
+   ]
+  ],
+  [
+   90,
+   93,
+   [
+    "| 5a | Centaur NF4 layer 60, right plot | [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n",
+    "| 5b | Base NF4 layer 60, middle plot | [70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n",
+    "| 5c | Readout control summaries | [70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) · [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json) | [readout()](../scripts/recheck_tables.py#L63) |\n"
+   ]
+  ],
+  [
+   94,
+   114,
+   []
+  ]
+ ],
+ "docs/panel-guide.zh-CN.md": [
+  [
+   4,
+   8,
+   [
+    "图号链接指向汇总数据的独立重绘。覆盖范围见分析索引。请使用新输出路径。\n"
+   ]
+  ],
+  [
+   11,
+   13,
+   []
+  ],
+  [
+   15,
+   16,
+   [
+    "概念图未附可编辑源文件。\n"
+   ]
+  ],
+  [
+   19,
+   22,
+   [
+    "| 1 | 概念图未附 · Conceptual workflow, no artwork | — | — |\n"
+   ]
+  ],
+  [
+   24,
+   26,
+   []
+  ],
+  [
+   31,
+   32,
+   [
+    "[8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json)\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[plot_checks.py](../scripts/plot_checks.py)\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "| 2a | 五折验证选秩 · Minitaur layer 24, five folds, one-SE rule | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n"
+   ]
+  ],
+  [
+   39,
+   43,
+   [
+    "| 2c | 读出对照核验 · Minitaur readout controls, summary checks | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_shared_controls.parquet](../source_data/analysis_tables/8b_shared_controls.parquet) · [8b_primary_statistics.json](../source_data/analysis_tables/8b_primary_statistics.json) | [readout()](../scripts/recheck_tables.py#L63) |\n",
+    "| 2d | 各任务信息保留 · 16 tasks, null-normalised retention | [8b_shared_manifold.parquet](../source_data/analysis_tables/8b_shared_manifold.parquet) · [8b_retained_information.parquet](../source_data/analysis_tables/8b_retained_information.parquet) | [retained()](../scripts/recheck_tables.py#L143) |\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   []
+  ],
+  [
+   50,
+   51,
+   [
+    "estimates() 读取 3 档衰减与供体替换，未提供分任务分布。\n"
+   ]
+  ],
+  [
+   52,
+   53,
+   [
+    "[8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json)\n"
+   ]
+  ],
+  [
+   54,
+   55,
+   [
+    "[plot_edits.py](../scripts/plot_edits.py)\n"
+   ]
+  ],
+  [
+   58,
+   62,
+   [
+    "| 3a | 编辑流程图未附 · Layer 24 workflow, no artwork | — | — |\n",
+    "| 3b–c | 三档衰减，仅汇总 · Attenuation 25%, 50%, 100%, aggregate only | [8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json) | [estimates()](../scripts/plot_edits.py#L14) |\n",
+    "| 3d | 同任务替换，仅汇总 · Same-task donor, 16,000 pairs, aggregate only | [8b_causal_statistics.json](../source_data/analysis_tables/8b_causal_statistics.json) | [estimates()](../scripts/plot_edits.py#L14) |\n"
+   ]
+  ],
+  [
+   63,
+   65,
+   []
+  ],
+  [
+   68,
+   70,
+   []
+  ],
+  [
+   72,
+   73,
+   [
+    "以 scripts/recheck_tables.py 复核 J-Lens 汇总。原始分层输入与排版需另取。\n"
+   ]
+  ],
+  [
+   74,
+   75,
+   [
+    "[8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json)\n"
+   ]
+  ],
+  [
+   79,
+   85,
+   [
+    "| 4b | 三组可及性 · Trained, base and shuffled access | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4c | 随机参照汇总 · Layer 24 random reference, summary only | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4d | 训练减基座 · Trained minus base | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n",
+    "| 4e | 训练减打乱 · Trained minus shuffled | [8b_jlens_access.parquet](../source_data/analysis_tables/8b_jlens_access.parquet) · [8b_jlens_statistics.json](../source_data/analysis_tables/8b_jlens_statistics.json) | [jlens()](../scripts/recheck_tables.py#L162) |\n"
+   ]
+  ],
+  [
+   87,
+   89,
+   []
+  ],
+  [
+   94,
+   95,
+   [
+    "[70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) · [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json)\n"
+   ]
+  ],
+  [
+   96,
+   97,
+   [
+    "[plot_checks.py](../scripts/plot_checks.py)\n"
+   ]
+  ],
+  [
+   100,
+   103,
+   [
+    "| 5a | 右图 · Centaur NF4 layer 60, right plot | [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n",
+    "| 5b | 中图 · Base NF4 layer 60, middle plot | [70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) | [render()](../scripts/plot_checks.py#L14) |\n",
+    "| 5c | 读出对照汇总 · Readout control summaries | [70b_base_shared_manifold.parquet](../source_data/analysis_tables/70b_base_shared_manifold.parquet) · [70b_base_shared_controls.parquet](../source_data/analysis_tables/70b_base_shared_controls.parquet) · [70b_base_primary_statistics.json](../source_data/analysis_tables/70b_base_primary_statistics.json) · [70b_centaur_shared_manifold.parquet](../source_data/analysis_tables/70b_centaur_shared_manifold.parquet) · [70b_centaur_shared_controls.parquet](../source_data/analysis_tables/70b_centaur_shared_controls.parquet) · [70b_centaur_primary_statistics.json](../source_data/analysis_tables/70b_centaur_primary_statistics.json) | [readout()](../scripts/recheck_tables.py#L63) |\n"
+   ]
+  ],
+  [
+   104,
+   124,
+   []
+  ]
+ ],
+ "docs/provenance.md": [
+  [
+   13,
+   14,
+   [
+    "The reader-facing [aggregate replay](../scripts/recheck_tables.py), [release checks](../scripts/check_release.py) and [regression tests](../tests/test_reproduction.py) are separate from the frozen production scripts. These additions leave the original inventories, model settings and aggregate files unchanged.\n"
+   ]
+  ],
+  [
+   15,
+   16,
+   [
+    "The repository excludes model weights, hidden states, participant-level records, machine-specific run state and logs. It includes selected group-level analysis tables in [source_data](../source_data/README.md). See [reproduction.md](reproduction.md) for the inputs and environment needed to rerun the analysis.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "See the [task inventory](../reports/original/task_audit_inventory.md) for the initial header check and the [source inventory](../source_inventory.json) for the analysis files.\n"
+   ]
+  ]
+ ],
+ "docs/replay.md": [
+  [
+   15,
+   16,
+   [
+    "[run.py](../run.py) prints the output directory. Use `python -B run.py reproduce --out outputs/check` for the combined check and `python -B run.py prepare` to export the [input plan](../configs/replay.json). The [manifest](../MANIFEST.csv) records byte counts and SHA-256 for tracked files except itself. Use the original bytes from the commit ZIP. Verification covers listed files. Each standalone analysis checks its own dependencies.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "在仓库根目录使用独立环境。verify 校验清单，statistics 核查统计，figures 绘图，reproduce 合并执行，prepare 导出依赖清单。输出目录须为新目录。单独复算与绘图不要求说明文件保持原样。\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[Snapshot before the replay update](https://github.com/M0M0KO/shared-coordinates/tree/171a97ef171cbfeafff901e1a3fc0026390e146d) · [ZIP](https://github.com/M0M0KO/shared-coordinates/archive/171a97ef171cbfeafff901e1a3fc0026390e146d.zip)\n"
+   ]
+  ],
+  [
+   35,
+   36,
+   [
+    "For an earlier study version, use the exact revision cited by the authors. The pre-update snapshot identifies the previous repository state only.\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "复核历史研究请优先使用文中指定的版本。上方整理前快照只用于追溯本次更新。\n"
+   ]
+  ]
+ ],
+ "docs/reproduction.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   29,
+   30,
+   [
+    "With Python 3.10 and the NumPy, pandas, PyArrow, PyYAML and SciPy versions in [requirements.lock](../requirements.lock), replay the aggregate calculations. The script reads local files and writes JSON to standard output. No weights, network access, GPU or full ML environment are needed. Add pytest to run the offline regression checks.\n"
+   ]
+  ],
+  [
+   43,
+   44,
+   [
+    "Comparisons use absolute tolerance 1e-12 and relative tolerance 1e-10. The script does not refit the models, regenerate participant-level bootstrap intervals or replay the Figure 3 interventions. For Figure 3, the public input is a [summary](../source_data/analysis_tables/8b_causal_statistics.json) only. The [figure map](results-map.md) distinguishes these checks from rendering the original panels.\n"
+   ]
+  ],
+  [
+   47,
+   48,
+   [
+    "The following is a **separate, compute-intensive workflow**. Use the [Linux/CUDA setup](../README.md#getting-started), a protected working directory and authorised [datasets and checkpoints](data.md). Run each block only when all prior checks for that analysis have passed. Keep private outputs outside public commits. The historical [resume controller](../scripts/original/00_run_original_pipeline.py) waits for job exit files and uses site-specific environments. Do not start it on a new checkout or invent exit files.\n"
+   ]
+  ],
+  [
+   84,
+   85,
+   [
+    "This stage produces the selected readout, rank curves and control caches. **Stop here for a development-only run.** For the optional geometry sensitivities see the frozen `shared_runs` in the [original workflow](../scripts/original/00_run_original_pipeline.py). They include PCA widths 256 and 1,024, removal of 1, 3 or 5 PCs and unit normalisation, each in a separate fit.\n"
+   ]
+  ],
+  [
+   140,
+   141,
+   [
+    "The [extractor](../extensions/nf4_extraction/run_full.py) needs a separate Linux/CUDA workspace, frozen plan, prior manifests, input files, base model and adapter. Its output root is the script directory. Keep it in an isolated copy at `$CM_NF4_PROJECT_ROOT/EXTENSIONS/full_nf4_20260914` with the original co-located inputs. Configure `CM_NF4_ORIGINAL_ROOT`, `CM_NF4_INPUTS_ROOT`, `CM_NF4_PILOT_ROOT`, `CM_NF4_BASE_MODEL` and `CM_NF4_ADAPTER_MODEL` per [data access](data.md). Its `--check-only` preflight writes local status and requires sufficient output storage. It cannot run from a bare public checkout.\n"
+   ]
+  ],
+  [
+   142,
+   143,
+   [
+    "After extraction, [setup_views.py](../extensions/nf4_behavioral/setup_views.py) expects the original snapshot with the 57 recorded source digests and private split file. Point `CM_NF4_SNAPSHOT_ROOT` to that snapshot and provide a writable adapter directory and a separate work root. For each of `llama_base_70b_nf4` and `centaur_70b_nf4`, run [stage_shared.py](../extensions/nf4_behavioral/stage_shared.py) with `--snapshot-root \"$CM_NF4_SNAPSHOT_ROOT\" --view-root \"$WORK_ROOT/views/$MODEL\" --model \"$MODEL\" --layer 60` and each `--action` in order: `rank-curve`, `full`, `task-specific`, `haar`, `held-out`, `finalize`. This yields behavioural control tables. The extension does not perform 70B native interventions or Jacobian tests. The NF4 comparisons cannot establish exact BF16 results.\n"
+   ]
+  ],
+  [
+   146,
+   147,
+   [
+    "Selected aggregate inputs are available in [source_data](../source_data/README.md). The plotting sources and complete panel selections for Figures 1–5 of this manuscript have not been verified for public release. [12_make_results.py](../scripts/original/12_make_results.py) renders an earlier figure set. See the [figure map](results-map.md) for the remaining inputs.\n"
+   ]
+  ],
+  [
+   150,
+   151,
+   [
+    "Run `python scripts/plot_checks.py curves.svg` with the locked dependencies and a fresh output filename. This reruns the table checks, then imports the original [_best_dimension_summary](../scripts/original/12_make_results.py) without running its pipeline. Each point is the mean validation loss at the best learning-rate and weight-decay pair for that dimension. Vertical lines mark the independently checked one-SE selections (128, 64, 64).\n"
+   ]
+  ]
+ ],
+ "docs/results-map.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   11,
+   15,
+   [
+    "| Figure 2: 8B shared readouts | [scripts/original/03_extract_8b_states.py](../scripts/original/03_extract_8b_states.py), [04_fit_shared_manifold.py](../scripts/original/04_fit_shared_manifold.py), [04_fit_shared_controls.py](../scripts/original/04_fit_shared_controls.py); [src/cognitive_manifold/geometry](../src/cognitive_manifold/geometry) | Selected 8B shared-readout, control and retained-information tables in [source_data](../source_data/README.md) | Figure 2 script, chosen model/rank, panel inputs and output filenames |\n",
+    "| Figure 3: native-choice edits | [scripts/original/10_run_interventions.py](../scripts/original/10_run_interventions.py); [src/cognitive_manifold/models/residual_intervention.py](../src/cognitive_manifold/models/residual_intervention.py) | [Group contrast redraw](#group-edits) from [four estimates](../source_data/analysis_tables/8b_causal_statistics.json). Trial-level intervention records remain outside Git. | Original layout, individual distributions and task-level contrasts |\n",
+    "| Figure 4: downstream accessibility | [scripts/original/09_fit_jlens.py](../scripts/original/09_fit_jlens.py); response-shuffled control from [08_train_shuffled_control.py](../scripts/original/08_train_shuffled_control.py) | Jacobian access table and aggregate statistics in [source_data](../source_data) | Figure 4 script, panel selection and null-summary inputs |\n",
+    "| Figure 5: 70B NF4 readouts | [extensions/nf4_extraction](../extensions/nf4_extraction) followed by [extensions/nf4_behavioral/stage_shared.py](../extensions/nf4_behavioral/stage_shared.py) | Layer-60 shared-readout, control and aggregate endpoint tables for both 70B models in [source_data](../source_data) | Figure 5 script, chosen ranks, panel inputs and output filenames |\n"
+   ]
+  ],
+  [
+   16,
+   17,
+   [
+    "Run `python -B scripts/recheck_tables.py` from the repository root to check rank selection for Figures 2 and 5, the retained-information calculation and the Figure 4 comparisons. See [offline checks](reproduction.md#offline-checks-with-the-included-files) for expected outputs. Figure 3 provides summaries only. The tables do not reproduce the manuscript figures directly. [scripts/original/12_make_results.py](../scripts/original/12_make_results.py) renders an earlier figure set; the current plotting code is not included.\n"
+   ]
+  ],
+  [
+   20,
+   21,
+   [
+    "Run `python scripts/plot_edits.py edits.svg` with Matplotlib 3.6 or later and a new output filename. This independent chart separates two outcomes with different units of interpretation.\n"
+   ]
+  ],
+  [
+   26,
+   30,
+   []
+  ]
+ ],
+ "reports/original/task_audit_inventory.md": [
+  [
+   2,
+   3,
+   [
+    "[English](../../README.md) · [中文](../../README.zh-CN.md) · [Methods](../../README.md#main-findings) · [Figures and analyses](../../docs/results-map.md) · [Reproduction guide](../../docs/reproduction.md) · [Data sources](../../docs/data.md) · [Downloads](../../DOWNLOADS.md)\n"
+   ]
+  ]
+ ],
+ "source_data/README.md": [
+  [
+   2,
+   3,
+   [
+    "[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](../docs/reproduction.md#3-extract-8b-states-and-fit-readouts) · [Figures and analyses](../docs/results-map.md) · [Reproduction guide](../docs/reproduction.md) · [Data sources](../docs/data.md) · [Downloads](../DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   4,
+   5,
+   [
+    "The files in [analysis_tables](analysis_tables) are group-level numerical outputs from the 8B analysis and the two 70B NF4 behavioural readouts. They contain task, fold, model, control and summary-statistic fields. We checked their schemas and categorical values before release; none of these files contains participant or trial identifiers. The original files were copied without changing their numerical contents.\n"
+   ]
+  ],
+  [
+   8,
+   13,
+   [
+    "| 8B shared readout | [8b_shared_manifold.parquet](analysis_tables/8b_shared_manifold.parquet), [8b_shared_controls.parquet](analysis_tables/8b_shared_controls.parquet), [8b_retained_information.parquet](analysis_tables/8b_retained_information.parquet) | 360, 8,560 and 480 rows |\n",
+    "| 8B interventions | [8b_causal_statistics.json](analysis_tables/8b_causal_statistics.json) | Aggregate tests only |\n",
+    "| 8B Jacobian access | [8b_jlens_access.parquet](analysis_tables/8b_jlens_access.parquet), [8b_jlens_statistics.json](analysis_tables/8b_jlens_statistics.json) | 9,009 rows and aggregate tests |\n",
+    "| 8B primary endpoints | [8b_primary_statistics.json](analysis_tables/8b_primary_statistics.json) | Aggregate estimates and uncertainty |\n",
+    "| 70B NF4 shared readout | [70b_base_shared_manifold.parquet](analysis_tables/70b_base_shared_manifold.parquet), [70b_base_shared_controls.parquet](analysis_tables/70b_base_shared_controls.parquet), [70b_centaur_shared_manifold.parquet](analysis_tables/70b_centaur_shared_manifold.parquet), [70b_centaur_shared_controls.parquet](analysis_tables/70b_centaur_shared_controls.parquet), and primary statistics for the [70B base model](analysis_tables/70b_base_primary_statistics.json) and [70B Centaur](analysis_tables/70b_centaur_primary_statistics.json) | 360 shared-readout rows and 8,400 control rows per model, plus aggregate endpoint statistics |\n"
+   ]
+  ],
+  [
+   16,
+   17,
+   [
+    "The behavioural analysis uses the [Self-Regulation Ontology data](https://github.com/IanEisenberg/Self_Regulation_Ontology) at the revision listed in [docs/data.md](../docs/data.md). Those source data are credited to their original authors and remain under their own CC BY 4.0 terms. Model weights are not redistributed here.\n"
+   ]
+  ],
+  [
+   18,
+   19,
+   [
+    "These are analysis tables, not a final source-data export for each figure panel. The manuscript plotting code and complete panel-level selections are outside this release. [Offline checks](../docs/reproduction.md#offline-checks-with-the-included-files) recalculate readout and Jacobian statistics from these tables. Use [docs/results-map.md](../docs/results-map.md) to locate the analysis behind each figure. SHA-256 values for the copied files are recorded in [manifest.json](manifest.json).\n"
+   ]
+  ]
+ ],
+ "CITATION.cff": [
+  [
+   3,
+   5,
+   []
+  ]
+ ],
+ "pyproject.toml": []
+}

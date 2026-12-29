@@ -1,0 +1,19 @@
+--- a/scripts/original/05_fit_individuality.py
++++ b/scripts/original/05_fit_individuality.py
+@@ -81,7 +81,7 @@
+             name: _sha256(path) for name, path in code.items() if path.is_file()
+         },
+         "missing_source_code": missing_code,
+-        "saved_result_objects": [str(path.relative_to(source_root)) for path in saved_objects],
++        "saved_result_objects": [path.relative_to(source_root).as_posix() for path in saved_objects],
+         "exact_released_reconstruction_completed": False,
+         "development_only_refit_completed": True,
+         "boundary": (
+--- a/src/cognitive_manifold/geometry/preprocessing.py
++++ b/src/cognitive_manifold/geometry/preprocessing.py
+@@ -106,4 +106,5 @@
+             values[:, :remove_first_components] = 0
+         projected[start:stop] = values.to(torch.float16).cpu().numpy()
+     projected.flush()
++    del projected  # Release the last file mapping before replacing the file on Windows.
+     temporary.replace(destination)

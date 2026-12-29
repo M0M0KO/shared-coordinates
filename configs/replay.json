@@ -1,0 +1,43 @@
+{
+  "prepare": [],
+  "statistics": [
+    "configs/original/main.yaml",
+    "scripts/recheck_tables.py",
+    "source_data/analysis_tables/70b_base_primary_statistics.json",
+    "source_data/analysis_tables/70b_base_shared_controls.parquet",
+    "source_data/analysis_tables/70b_base_shared_manifold.parquet",
+    "source_data/analysis_tables/70b_centaur_primary_statistics.json",
+    "source_data/analysis_tables/70b_centaur_shared_controls.parquet",
+    "source_data/analysis_tables/70b_centaur_shared_manifold.parquet",
+    "source_data/analysis_tables/8b_jlens_access.parquet",
+    "source_data/analysis_tables/8b_jlens_statistics.json",
+    "source_data/analysis_tables/8b_primary_statistics.json",
+    "source_data/analysis_tables/8b_retained_information.parquet",
+    "source_data/analysis_tables/8b_shared_controls.parquet",
+    "source_data/analysis_tables/8b_shared_manifold.parquet",
+    "src/cognitive_manifold/__init__.py",
+    "src/cognitive_manifold/statistics/inference.py"
+  ],
+  "figures": [
+    "configs/original/main.yaml",
+    "scripts/original/12_make_results.py",
+    "scripts/plot_checks.py",
+    "scripts/plot_edits.py",
+    "scripts/recheck_tables.py",
+    "source_data/analysis_tables/70b_base_primary_statistics.json",
+    "source_data/analysis_tables/70b_base_shared_controls.parquet",
+    "source_data/analysis_tables/70b_base_shared_manifold.parquet",
+    "source_data/analysis_tables/70b_centaur_primary_statistics.json",
+    "source_data/analysis_tables/70b_centaur_shared_controls.parquet",
+    "source_data/analysis_tables/70b_centaur_shared_manifold.parquet",
+    "source_data/analysis_tables/8b_causal_statistics.json",
+    "source_data/analysis_tables/8b_jlens_access.parquet",
+    "source_data/analysis_tables/8b_jlens_statistics.json",
+    "source_data/analysis_tables/8b_primary_statistics.json",
+    "source_data/analysis_tables/8b_retained_information.parquet",
+    "source_data/analysis_tables/8b_shared_controls.parquet",
+    "source_data/analysis_tables/8b_shared_manifold.parquet",
+    "src/cognitive_manifold/__init__.py",
+    "src/cognitive_manifold/statistics/inference.py"
+  ]
+}
